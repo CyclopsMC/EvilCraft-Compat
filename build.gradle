@@ -1,5 +1,5 @@
 plugins {
-    id 'net.neoforged.moddev' version '2.0.147'
+    id 'net.neoforged.moddev' version '2.0.150'
     id 'com.diffplug.spotless' version '7.2.1'
 }
 
@@ -61,6 +61,9 @@ repositories {
             username = project.findProperty("gpr.user") ?: System.getenv("MAVEN_USERNAME") ?: System.getenv("GITHUB_USER")
             password = project.findProperty("gpr.key") ?: System.getenv("MAVEN_KEY") ?: System.getenv("GITHUB_TOKEN")
         }
+        content {
+            includeGroupAndSubgroups('org.cyclops')
+        }
     }
     maven {
         name 'tterrag'
@@ -103,12 +106,16 @@ dependencies {
     }
 
     implementation("mezz.jei:jei-${project.jei_version}") // https://maven.blamejared.com/mezz/jei/ https://dvs1.progwml6.com/files/maven/mezz/jei/
+    runtimeOnly("net.mezzdev.config:mezz_config-${project.minecraft_version}-neoforge:${project.mezz_config_version}") { // https://maven.blamejared.com/net/mezzdev/config/
+        transitive = false
+    }
     //compile fg.deobf("hwyla:Hwyla-forge-${project.waila_version}") // https://www.curseforge.com/minecraft/mc-mods/hwyla/files/ https://github.com/TehNut/HWYLA and https://github.com/TehNut/temporary-maven-thing/tree/master/maven/mcp/mobius/waila/Hwyla
 
 //    runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:${project.curios_version}") // https://maven.theillusivec4.top/top/theillusivec4/curios/curios-forge/
     compileOnly("top.theillusivec4.curios:curios-neoforge:${project.curios_version}:api")
 
-    implementation("curse.maven:jade-324717:${jade_version}")
+    // TODO: back to implementation once Jade supports the current NeoForge
+    compileOnly("curse.maven:jade-324717:${jade_version}")
 
 //    implementation fg.deobf("curse.maven:blood-magic-224791:${bloodmagic_version}") // https://www.curseforge.com/minecraft/mc-mods/blood-magic/files/all?page=1&pageSize=20&showAlphaFiles=show
 //    implementation fg.deobf("curse.maven:patchouli-306770:${patchouli_version}") // https://www.curseforge.com/minecraft/mc-mods/patchouli/files/all?page=1&pageSize=20&showAlphaFiles=show
