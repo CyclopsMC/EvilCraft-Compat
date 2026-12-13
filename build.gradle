@@ -114,8 +114,7 @@ dependencies {
 //    runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:${project.curios_version}") // https://maven.theillusivec4.top/top/theillusivec4/curios/curios-forge/
     compileOnly("top.theillusivec4.curios:curios-neoforge:${project.curios_version}:api")
 
-    // TODO: back to implementation once Jade supports the current NeoForge
-    compileOnly("curse.maven:jade-324717:${jade_version}")
+    implementation("curse.maven:jade-324717:${jade_version}")
 
 //    implementation fg.deobf("curse.maven:blood-magic-224791:${bloodmagic_version}") // https://www.curseforge.com/minecraft/mc-mods/blood-magic/files/all?page=1&pageSize=20&showAlphaFiles=show
 //    implementation fg.deobf("curse.maven:patchouli-306770:${patchouli_version}") // https://www.curseforge.com/minecraft/mc-mods/patchouli/files/all?page=1&pageSize=20&showAlphaFiles=show
