@@ -107,7 +107,8 @@ dependencies {
     }
     //compile fg.deobf("hwyla:Hwyla-forge-${project.waila_version}") // https://www.curseforge.com/minecraft/mc-mods/hwyla/files/ https://github.com/TehNut/HWYLA and https://github.com/TehNut/temporary-maven-thing/tree/master/maven/mcp/mobius/waila/Hwyla
 
-    implementation("curse.maven:jade-324717:${jade_version}")
+    // TODO: restore to implementation once Jade no longer crashes the NeoForge 26.4 client
+    compileOnly("curse.maven:jade-324717:${jade_version}")
 
 //    implementation fg.deobf("curse.maven:blood-magic-224791:${bloodmagic_version}") // https://www.curseforge.com/minecraft/mc-mods/blood-magic/files/all?page=1&pageSize=20&showAlphaFiles=show
 //    implementation fg.deobf("curse.maven:patchouli-306770:${patchouli_version}") // https://www.curseforge.com/minecraft/mc-mods/patchouli/files/all?page=1&pageSize=20&showAlphaFiles=show
