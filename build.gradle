@@ -101,8 +101,9 @@ dependencies {
         exclude group: 'org.cyclops.cyclopscore', module: 'cyclopscore'
     }
 
-    implementation("mezz.jei:jei-${project.jei_version}") // https://maven.blamejared.com/mezz/jei/ https://dvs1.progwml6.com/files/maven/mezz/jei/
-    runtimeOnly("net.mezzdev.config:mezz_config-${project.minecraft_version}-neoforge:${project.mezz_config_version}") { // https://maven.blamejared.com/net/mezzdev/config/
+    // TODO: restore to implementation once JEI supports Minecraft 26.4.1
+    compileOnly("mezz.jei:jei-${project.jei_version}") // https://maven.blamejared.com/mezz/jei/ https://dvs1.progwml6.com/files/maven/mezz/jei/
+    runtimeOnly("net.mezzdev.config:mezz_config-${project.mezz_config_version}") { // https://maven.blamejared.com/net/mezzdev/config/
         transitive = false
     }
     //compile fg.deobf("hwyla:Hwyla-forge-${project.waila_version}") // https://www.curseforge.com/minecraft/mc-mods/hwyla/files/ https://github.com/TehNut/HWYLA and https://github.com/TehNut/temporary-maven-thing/tree/master/maven/mcp/mobius/waila/Hwyla
